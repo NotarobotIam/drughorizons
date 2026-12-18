@@ -80,3 +80,13 @@ The clinical trial phase illustration and Molecular Horizon branding were create
 The main workspace includes a continuous MakeHuman hm08 human mesh (`src/body-map.js`) using Three.js. Pointer selection and the accessible body-system buttons share the existing trial filters. It supports drag/arrow rotation, zoom buttons, and reset. A Canvas 2D projection of the same 3D geometry preserves interaction when WebGL is unavailable. Regions are navigation aids rather than anatomical or diagnostic boundaries; no symptom profile is collected.
 
 The human mesh is adapted from MakeHuman’s CC0 base asset. Source, modifications, and full license are in `dist/assets/MAKEHUMAN-LICENSE.txt`. Surface-region assignments are approximate navigation zones, not an organ atlas.
+
+### December 2026 trial collection and body regions
+
+The `Browse past-year collection` action opens a public, dated snapshot of drug/biologic study summaries for all eight systems plus a dedicated Alzheimer search. Live searches remain available. The collection is labeled as downloaded data and is used as a fallback only for compatible searches; arbitrary condition searches are not approximated from a different query. Opening a trial requests its full current record. The collection is not a Supabase trial database and does not ingest news.
+
+Run `npm run refresh:trials` to fetch every paginated match from the last year, deduplicate, validate totals, and atomically replace `dist/data/recent-trials.json`. In environments requiring a network proxy, Node 24 may require `NODE_USE_ENV_PROXY=1`. The GitHub `Refresh public trial collection` workflow runs daily at 09:17 UTC, validates all queries before saving, rebuilds Pages, and deploys. A failed refresh preserves the previous collection. Registry status is sponsor-reported; downloaded records do not establish live recruitment status.
+
+The viewer has Standard (26,756 triangles) and High (107,024 triangles) modes. High uses one Loop subdivision step. Standard is selected automatically for software rendering. The 31 surface regions are approximate external navigation zones with left/right and front/back distinctions. Picking uses the actual 3D hit point, independently of triangle grouping. Selecting a region opens explicit condition choices; it does not infer a diagnosis, assign symptoms to an organ, or determine eligibility. Source modules: `src/body-detail.js`, `src/body-regions.js`, `src/body-map.js`.
+
+`npm test` checks geometry validity, landmark navigation, and the published collection's dates, scope, uniqueness, and totals. Browser integration checks also covered knee selection, query handoff, collection pagination, registry-outage fallback, Alzheimer scope, and mobile overflow using recorded registry responses.
