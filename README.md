@@ -90,3 +90,13 @@ Run `npm run refresh:trials` to fetch every paginated match from the last year, 
 The viewer has Standard (26,756 triangles) and High (107,024 triangles) modes. High uses one Loop subdivision step. Standard is selected automatically for software rendering. The 31 surface regions are approximate external navigation zones with left/right and front/back distinctions. Picking uses the actual 3D hit point, independently of triangle grouping. Selecting a region opens explicit condition choices; it does not infer a diagnosis, assign symptoms to an organ, or determine eligibility. Source modules: `src/body-detail.js`, `src/body-regions.js`, `src/body-map.js`.
 
 `npm test` checks geometry validity, landmark navigation, and the published collection's dates, scope, uniqueness, and totals. Browser integration checks also covered knee selection, query handoff, collection pagination, registry-outage fallback, Alzheimer scope, and mobile overflow using recorded registry responses.
+
+### Study participation pathway
+
+`/participate/` helps visitors review a fresh registry record, inspect eligibility and locations, and prepare an email inquiry to listed coordinators. Trial cards and full trial dialogs link to `/participate/?trial=NCT…`; a global Join a Trial navigation entry provides recruiting searches and direct ID/link lookup. Search links with `recruiting=1` start in Recruiting mode across all registration dates.
+
+Recruiting studies offer screening inquiries; not-yet-recruiting and invitation-only studies use different wording. Closed, suspended, or unknown-status studies do not offer the screening draft. Site status is displayed independently. Contact data is taken from the public registry and is not a guarantee of availability. If the current full record is unavailable, the participation route does not substitute a stale summary for enrollment guidance.
+
+Email actions open a draft in the visitor’s email app. Nothing is automatically sent. The page collects no patient contact details, medical history, screening answers, consent signatures, or applications. It does not enroll participants or certify eligibility. Actual on-platform applications would require study-team agreements, a defined intake process, appropriate consent/privacy controls, and a secure authorized handoff before collecting patient data. No such integration is claimed by this release.
+
+Tests cover status-specific actions, contact/URL validation, safe drafts, location filtering, recruiting-search handoff, invalid IDs, network failure, and mobile overflow.
